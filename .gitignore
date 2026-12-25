@@ -1,0 +1,12 @@
+# Copyrighted reference books & local zip bundles (never upload to GitHub)
+*.pdf
+*.zip
+
+# Standalone published plugin repo (managed separately in its own Git repo)
+security-analysis-plugin/
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
