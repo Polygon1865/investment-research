@@ -1,9 +1,9 @@
 # 《证券分析》实战投研档案库 (Security Analysis Research Vault)
 
-基于本杰明·格雷厄姆（Benjamin Graham）与大卫·多德（David L. Dodd）**《证券分析》（*Security Analysis: The Classic 1934 Edition*）**方法论构建的 A 股、港股及可转债深度法医级投研知识库。
+基于本杰明·格雷厄姆（Benjamin Graham）与大卫·多德（David L. Dodd）**《证券分析》（*Security Analysis* 1934 经典初版 & 1940 修订第二版双版合璧体系）**方法论构建的 A 股、港股及可转债深度法医级投研知识库。
 
 > [!TIP]
-> **核心投研纪律**：市场短期是投票机，长期是称重机。每一次出手必须严格归类——要么是下行封死的类固收操作，要么是具备显著价格-价值折价（安全边际）的股权组合承保，要么是契约锁定的套利对冲。拒绝单年 EPS 线性外推与精确目标价幻觉。
+> **核心投研纪律**：市场短期是投票机，长期是称重机。每一次出手必须严格归类——要么是下行封死的类固收操作，要么是具备显著价格-价值折价（安全边际）的股权组合承保，要么是契约锁定的套利对冲。拒绝单年景气 EPS 线性外推、拒绝 Non-GAAP 加回股权激励（SBC）幻觉、拒绝单一精确目标价。
 
 ---
 
@@ -34,13 +34,16 @@
 
 ---
 
-## 二、 理论基石与自动化拆解工作流
+## 二、 理论基石与自动化拆解工作流 (v2.0)
 
-- 📚 **原著全景精读笔记**：[《证券分析》（1934 经典初版）全景逻辑框架与投资精进指南](./theory/security_analysis_1934_framework.md)
-  - 涵盖五大第一性原理、52 章七大模块技术精要、四张实战核查清单及 1934 初版中英术语对照表。
-- 🛠️ **可复用 AI 投研拆解技能（Skill）**：[`.agents/skills/security-analysis/SKILL.md`](./.agents/skills/security-analysis/SKILL.md)
-  - 独立开源插件仓库：https://github.com/Polygon1865/security-analysis-plugin
-  - 在本工作区内直接输入 `/security-analysis <股票名称与代码>`，即可自动执行 7 步法医级拆解并将报告归档至对应市场目录、同步更新上方雷达总表。
+- 📚 **原著全景精读笔记（双版合璧）**：
+  1. [《证券分析》（1934 经典初版）全景逻辑框架与投资精进指南](./theory/security_analysis_1934_framework.md)
+     - 涵盖五大第一性原理、52 章七大模块技术精要、四张实战核查清单及 1934 初版中英术语对照表。
+  2. [《证券分析》（1940 修订第二版）核心演进、六年实验室回测与低利率时代实战补编](./theory/security_analysis_1940_2nd_edition_upgrades.md)
+     - 涵盖 1934 vs 1940 核心参数对照总表、低利率 `16x–20x` 动态上限与 ROIC 反制、成长股 `1.2x` 私人企业主试金石、亏损子公司三步检验、投资者视角摊销三法则、SBC 期权薪酬市价实扣、纽交所 648 家公司统计普查及六年实盘回测启示。
+- 🛠️ **可复用 AI 投研拆解技能（Skill v2.0）**：[`.agents/skills/security-analysis/SKILL.md`](./.agents/skills/security-analysis/SKILL.md)
+  - 独立开源插件仓库：https://github.com/Polygon1865/security-analysis-plugin （`v2.0.0`）
+  - 在本工作区内直接输入 `/security-analysis <股票名称与代码>`，即可自动执行 7 步法医级拆解（含 10 项交付前校验门禁）并将报告归档至对应市场目录、同步更新上方雷达总表。
 
 ---
 
@@ -48,13 +51,14 @@
 
 ```text
 .
-├── README.md                                       # 全景安全边际与三档击球区雷达总表
+├── README.md                                                 # 全景安全边际与三档击球区雷达总表
 ├── theory/
-│   └── security_analysis_1934_framework.md         # 《证券分析》(1934初版)全书逻辑框架与实战清单
+│   ├── security_analysis_1934_framework.md                   # 《证券分析》(1934初版)全书逻辑框架与实战清单
+│   └── security_analysis_1940_2nd_edition_upgrades.md        # 《证券分析》(1940第二版)十大演进与六年实证回测补编
 ├── reports/
-│   ├── hk/                                         # 港股深度拆解报告 (按 股票代码_公司简称.md 命名)
-│   ├── cn/                                         # A股深度拆解报告
-│   └── convertible-bonds/                          # 可转债与特殊事件套利拆解报告
+│   ├── hk/                                                   # 港股深度拆解报告 (按 股票代码_公司简称.md 命名)
+│   ├── cn/                                                   # A股深度拆解报告
+│   └── convertible-bonds/                                    # 可转债与特殊事件套利拆解报告
 └── .agents/
-    └── skills/security-analysis/                   # 内置 7 步法医级投研 Skill 与本土化排雷速查表
+    └── skills/security-analysis/                             # 内置 7 步法医级投研 Skill v2.0 与十二大排雷速查手册
 ```
